@@ -197,9 +197,7 @@ public class UIManager : MonoBehaviour
                 // CORRECT POSITION - LOCK IT
                 lockedTiles[i] = true;
                 SetTileColor(i, correctColor);
-                SetKeyboardButtonColor(guessedLetter, correctColor);
-
-                AudioManager.Instance.PlayCorrect();    
+                SetKeyboardButtonColor(guessedLetter, correctColor);   
             }
             else if (currentWord.Contains(guessedLetter.ToString()))
             {
@@ -408,7 +406,10 @@ public class UIManager : MonoBehaviour
     {
         Debug.Log("💀 GAME OVER! The word was: " + currentWord);
 
-        AudioManager.Instance.PlayGameOver();
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlayGameOver();
+        }
         //Set Streak to 0 (lose streak)
         ResetStreak();
 
@@ -431,12 +432,15 @@ public class UIManager : MonoBehaviour
     {
         Debug.Log("🎉 YOU WIN! Word complete!");
 
-        AudioManager.Instance.PlayWin();
+        
         IncrementStreak();
 
         // Show win screen
         winScreen.SetActive(true);
-
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlayWin();
+        }
 
         // Disable game controls
         submitButton.interactable = false;
@@ -674,7 +678,7 @@ public class UIManager : MonoBehaviour
     {
         // Go back to main menu
         Time.timeScale = 1f; // Unpause before leaving
-        SceneManager.LoadScene("difficultySelection");
+        SceneManager.LoadScene("DifficultySelection");
     }
     
 

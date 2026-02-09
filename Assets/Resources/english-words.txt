@@ -13,6 +13,8 @@ by
 shorts
 shoots
 ghosts
+slam
+slab
 this
 with
 i
